@@ -45,7 +45,8 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 ExecStart=/usr/local/sbin/autolxc
-StandardOutput=journal+console
+StandardOutput=journal
+StandardError=journal+console
 
 [Install]
 WantedBy=multi-user.target
@@ -56,5 +57,9 @@ sudo ln -sf ../autolxc.service "$PROXMOX_ISO_ROOT/squashfs-root/etc/systemd/syst
 
 # Каталог для бинарника (build.sh сюда копирует)
 sudo mkdir -p "$PROXMOX_ISO_ROOT/squashfs-root/usr/local/sbin"
+
+# Тестовая директория для SCP в контейнер (ТЗ п.5: пустая с .txt)
+sudo mkdir -p "$PROXMOX_ISO_ROOT/squashfs-root/usr/local/share/autolxc-prod/test-dir"
+echo -n "test" | sudo tee "$PROXMOX_ISO_ROOT/squashfs-root/usr/local/share/autolxc-prod/test-dir/test.txt" > /dev/null
 
 echo "[prepare] done. Put binaries in $PROXMOX_ISO_ROOT/binaries/ and run build.sh."
